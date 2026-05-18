@@ -155,7 +155,8 @@ volumeicon &
 
 # Set wallpaper
 #~/.fehbg &
-fbsetroot -solid black &
+#fbsetroot -solid black &
+fbsetbg ~/.xmonad/wallpapers/nasihat_ayah_untuk_anak.png &
 
 # Newwork Manager
 nm-applet & # Not really needed, just use nmtui.
