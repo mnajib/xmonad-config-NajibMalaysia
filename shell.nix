@@ -8,6 +8,8 @@ pkgs.mkShell {
   nativeBuildInputs = with pkgs.buildPackages; [
     #ruby_3_2
     shellcheck
+
+    lightdm # that also provide dm-tool
   ];
 
   #buildInputs = [

@@ -462,14 +462,20 @@ myKeys conf@(XConfig {XMonad.modMask = modm}) = M.fromList $ [
     , ((modm,                                               xK_Print),          spawn "sleep 0.2; scrot -u -b")
     , ((modm .|. shiftMask,                                 xK_Print),          spawn "sleep 0.2; scrot -u -b")
 
+
     --------------------------------------------------------
     -- XMonad
     --------------------------------------------------------
     -- Quit xmonad
-    , ((modm .|. shiftMask,                                 xK_q),              io (exitWith ExitSuccess))
+    , ((modm .|. shiftMask,                                 xK_q),              io (exitWith ExitSuccess))                          -- Super + Shift + Q
 
     -- Restart xmonad
-    , ((modm,                                               xK_q),              spawn "xmonad --recompile; xmonad --restart")
+    , ((modm,                                               xK_q),              spawn "xmonad --recompile; xmonad --restart")       -- Super + Q
+
+    -- Lock & switch user (LightDM greeter)
+    --, ((mod4Mask .|. controlMask .|. shiftMask,           xK_s),              spawn "dm-tool switch-to-greeter")                  -- Super + Ctrl + Shift + S
+    , ((mod4Mask .|. controlMask,                           xK_s),              spawn "dm-tool switch-to-greeter")                  -- Super + Ctrl + S
+
 
     --, ((modm .|. controlMask .|. shiftMask,               xK_Right),          sendMessage $ Move R)
     --, ((modm .|. controlMask .|. shiftMask,               xK_Left),           sendMessage $ Move L)
@@ -1661,6 +1667,7 @@ help = unlines [
     "Quit, or restart",
     "----------------",
     "",
+    mmm ++ "-Ctrl-s             Switch to greeter",
     mmm ++ "-Shift-q            Quit xmonad",
     mmm ++ "-q                  Restart xmonad",
     mmm ++ "-[1..9]             Switch to workSpace N",
