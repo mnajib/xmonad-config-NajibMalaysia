@@ -21,4 +21,5 @@ xrandr --delmonitor VGA-1-usable 2>/dev/null || true
 #
 # Trimmed ~0.5" further (1455px usable width instead of 1500px)
 #xrandr --setmonitor VGA-1-usable 1455/368x1080/214+1440+0 VGA-1
-xrandr --setmonitor VGA-1-usable 1475/368x1080/214+1440+0 VGA-1
+xrandr --setmonitor VGA-1-usable 1430/368x1080/214+1440+0 VGA-1
+#xrandr --setmonitor VGA-1-usable 1475/368x1080/214+1440+0 VGA-1
