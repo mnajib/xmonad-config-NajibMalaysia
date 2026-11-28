@@ -1460,8 +1460,8 @@ main = do
     -- xmonad . configureMRU $ ewmh def {
     -- xmonad $ ewmh def {
     -- xmonad $ ewmh . docks $ def {
-    -- xmonad . ewmhFullscreen . ewmh . docks $ def {
-    xmonad . ewmh . docks $ def {
+    xmonad . ewmhFullscreen . ewmh . docks $ def {
+    -- xmonad . ewmh . docks $ def {
 -- {-
         -- simple stuff
         terminal           = myTerminal,
