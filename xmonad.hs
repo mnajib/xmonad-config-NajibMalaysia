@@ -906,6 +906,16 @@ myManageHook = composeAll [
     , className =? "firefox" --> doSink -- Forces Firefox to stay in tiling layouts even on fullscreen requests
     ]
 
+
+--
+-- Firefox in-pane fullscreen
+--
+-- 1. Open a new tab in Firefox and go to about:config.
+-- 2. Search for full-screen-api.ignore-widgets.
+-- 3. Set it to true (if it does not exist, select Boolean and click + to create it as true).
+--
+
+
 ------------------------------------------------------------------------
 -- Event handling
 
@@ -1455,8 +1465,9 @@ main = do
     -- xmonad . configureMRU $ ewmh def {
     -- xmonad $ ewmh def {
     -- xmonad $ ewmh . docks $ def {
-    xmonad . ewmhFullscreen . ewmh . docks $ def {
-    -- xmonad . ewmh . docks $ def {
+    --
+    --xmonad . ewmhFullscreen . ewmh . docks $ def {
+    xmonad . ewmh . docks $ def {
 -- {-
         -- simple stuff
         terminal           = myTerminal,
@@ -1497,7 +1508,11 @@ main = do
         --handleEventHook    = handleEventHook def <+> myEventHook <+> docksEventHook <+> Hacks.trayerPaddingXmobarEventHook,  -- <-- currently testing this
         -- handleEventHook    = handleEventHook def <+> myEventHook <+> docksEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
         -- handleEventHook    = handleEventHook def <+> myEventHook <+> docks <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
-        handleEventHook    = handleEventHook def <+> myEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
+        --
+        -- XXX: test video firefox fullscreen to only in-pane
+        -- handleEventHook    = handleEventHook def <+> myEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
+        handleEventHook    = handleEventHook def <> Hacks.windowedFullscreenFixEventHook <+> myEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
+        --
         -- handleEventHook    = XMonad.Hooks.EwmhDesktops.fullscreenEventHook <+> handleEventHook def <+> myEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
         --handleEventHook    = ewmhFullscreen <+> handleEventHook def <+> myEventHook <+> Hacks.trayerAboveXmobarEventHook <+> Hacks.trayerPaddingXmobarEventHook,
         --handleEventHook    = handleEventHook def <+> docksEventHook <+> Hacks.trayerPaddingXmobarEventHook,  -- <-- currently testing this
@@ -1590,8 +1605,9 @@ main = do
 --  logHook            = myLogHook,
 --  startupHook        = myStartupHook
 --}
-myConfig = ewmhFullscreen . ewmh . docks $ def {
--- myConfig = ewmh . docks $ def {
+--
+--myConfig = ewmhFullscreen . ewmh . docks $ def {
+myConfig = ewmh . docks $ def {
   terminal           = myTerminal,
   focusFollowsMouse  = myFocusFollowsMouse,
   clickJustFocuses   = myClickJustFocuses,
