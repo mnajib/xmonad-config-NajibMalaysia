@@ -895,20 +895,15 @@ myLayout =
 -- 'className' and 'resource' are used below.
 --
 myManageHook = composeAll [
-    className =? "MPlayer"              --> doFloat
-    ,
-    className =? "Gimp"                 --> doFloat
-    ,
-    resource  =? "desktop_window"       --> doIgnore
-    ,
-    resource  =? "kdesktop"             --> doIgnore
-    ,
-    className =? "TelegramDesktop" <&&> title =? "Media viewer" --> doFullFloat
+      className =? "MPlayer"              --> doFloat
+    , className =? "Gimp"                 --> doFloat
+    , resource  =? "desktop_window"       --> doIgnore
+    , resource  =? "kdesktop"             --> doIgnore
+    , className =? "TelegramDesktop" <&&> title =? "Media viewer" --> doFullFloat
     -- Alternatively, catch any Telegram popup dialogs/viewers:
-    ,
-    className =? "TelegramDesktop" <&&> isFullscreen              --> doFullFloat
-    ,
-    className =? "Firefox" --> doSink -- Forces Firefox to stay in tiling layouts even on fullscreen requests
+    , className =? "TelegramDesktop" <&&> isFullscreen              --> doFullFloat
+    , className =? "Firefox" --> doSink -- Forces Firefox to stay in tiling layouts even on fullscreen requests
+    , className =? "firefox" --> doSink -- Forces Firefox to stay in tiling layouts even on fullscreen requests
     ]
 
 ------------------------------------------------------------------------
@@ -1595,8 +1590,8 @@ main = do
 --  logHook            = myLogHook,
 --  startupHook        = myStartupHook
 --}
--- myConfig = ewmhFullscreen . ewmh . docks $ def {
-myConfig = ewmh . docks $ def {
+myConfig = ewmhFullscreen . ewmh . docks $ def {
+-- myConfig = ewmh . docks $ def {
   terminal           = myTerminal,
   focusFollowsMouse  = myFocusFollowsMouse,
   clickJustFocuses   = myClickJustFocuses,
