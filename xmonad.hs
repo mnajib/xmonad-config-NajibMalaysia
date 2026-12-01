@@ -1417,6 +1417,7 @@ main = do
     spawn "pkill -f xmobar"
     spawn "pkill -f volumeicon"
     spawn "pkill -f nm-applet"
+    spawn "pkill -f get-movie-mode-status.sh"
     --spawn "pkill -f waktusolat-generator"
     -- Start waktusolat processes with nohup and proper backgrounding
     -- Using spawn with nohup ensures they survive even if the parent shell dies
