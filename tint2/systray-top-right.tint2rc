@@ -3,7 +3,7 @@
 rounded = 0
 border_width = 1
 border_sides = T
-background_color = #000000 100
+background_color = #ffffff 100
 border_color = #181715 100
 
 # Panel (S = System tray sahaja)
