@@ -1143,7 +1143,7 @@ myXmobarPP clickable xmprocs = xmobarPP
 --
 --    loop totalBeepTime
 
-
+{-
 -- 1. Define the data structure
 data TrayerConfig = TrayerConfig {
   monitor :: Int --,
@@ -1152,7 +1152,6 @@ data TrayerConfig = TrayerConfig {
 }
 
 
-{-
 -- Define your host-specific trayer command
 getTrayerCmd :: String -> String
 getTrayerCmd host = case host of
@@ -1162,7 +1161,6 @@ getTrayerCmd host = case host of
     "khadijah"  -> "trayer --edge top --align right --SetDockType true --SetPartialStrut true --expand false --width 16 --transparent true --alpha 0 --tint 0xffffff --height 16 --monitor 0 --padding 5 --margin 1 --distance 1 --iconspacing 4"
     "nyxora"    -> "trayer --edge top --align right --SetDockType true --SetPartialStrut true --expand false --width 16 --transparent true --alpha 0 --tint 0xffffff --height 16 --monitor 1 --padding 5 --margin 1 --distance 1 --iconspacing 4"
     _           -> "trayer --edge top --align right --SetDockType true --SetPartialStrut true --expand false --width 16 --transparent true --alpha 0 --tint 0xffffff --height 16 --monitor 0 --padding 5 --margin 1 --distance 1 --iconspacing 4"
--}
 
 
 getTrayerCfg :: String -> TrayerConfig
@@ -1215,6 +1213,60 @@ startTrayer host = do
               ""
     spawn "killall trayer"
     -- spawn cmd
+-}
+
+
+
+
+
+
+-- Convert 0-based monitor index (from on-xmonad-start.sh) to 1-based tint2 monitor
+getSystrayTint2Monitor :: String -> Int
+getSystrayTint2Monitor host = case host of
+    "zahrah"    -> 2
+    "sakinah"   -> 2
+    "sumayah"   -> 2
+    "huda"      -> 2
+    "maryam"    -> 2
+    "asmak"     -> 2
+    "naqib"     -> 2
+    "delldesktop" -> 2
+    "khadijah"  -> 2
+    _           -> 1
+
+startTint2Panels :: String -> X ()
+startTint2Panels host = do
+    let trayMon = getSystrayTint2Monitor host
+    -- spawn "pkill -x tint2 || true"
+    -- spawn "killall tint2"
+    --spawn $ "sh -c '"
+    --         ++ "pkill -f \"[t]int2 -c /tmp/\" 2>/dev/null || true; "
+    --         ++ "pkill -x tint2 || true; "
+    --         ++ "pkill -f \"/tmp/(waktusolat-top-left|systray-top-right)\\.tint2rc\" 2>/dev/null || true; "
+    --         ++ "pkill -f \"/tmp/systray-top-right\\.tint2rc\" 2>/dev/null || true; "
+    --         ++ "sleep 1'"
+    --spawnOnce $ "sh -c 'sed \"s/^panel_monitor = .*/panel_monitor = 1/\" "
+    --spawn $ "sh -c 'sed \"s/^panel_monitor = .*/panel_monitor = 1/\" "
+    spawn $ "sh -c '"
+             -- ++ "pkill -f \"[t]int2 -c /tmp/\" 2>/dev/null || true; "
+             ++ "pkill tint2 2>/dev/null || true; "
+             ++ "sleep 0.2; "
+             -- ++ "sleep 2; "
+             ++ "sed \"s/^panel_monitor = .*/panel_monitor = 1/\" "
+             ++ "~/.xmonad/tint2/waktusolat-top-left.tint2rc > /tmp/waktusolat-top-left.tint2rc && "
+             ++ "exec tint2 -c /tmp/waktusolat-top-left.tint2rc'"
+    --spawnOnce $ "sh -c 'sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
+    --spawn $ "sh -c 'sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
+    spawn $ "sh -c '"
+             ++ "sleep 0.35; "
+             -- ++ "sleep 2; "
+             ++ "sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
+             ++ "-e \"s/^systray_monitor = .*/systray_monitor = " ++ show trayMon ++ "/\" "
+             ++ "~/.xmonad/tint2/systray-top-right.tint2rc > /tmp/systray-top-right.tint2rc && "
+             ++ "exec tint2 -c /tmp/systray-top-right.tint2rc'"
+
+
+
 
 
 
@@ -1259,9 +1311,10 @@ startXmobars hostname = do
                            ++ " " ++ mainBarCmd cfg ++ " -d"
 
     -- 2. Build and run the background bar (untacked, fire-and-forget)
-    spawn $ "xmobar --screen=" ++ show (solatBarScr cfg)
-         ++ " --position=" ++ solatBarPos cfg
-         ++ " " ++ solatBarCmd cfg ++ " -d"
+    --spawnOnce $ "xmobar --screen=" ++ show (solatBarScr cfg)
+    --spawn $ "xmobar --screen=" ++ show (solatBarScr cfg)
+    --     ++ " --position=" ++ solatBarPos cfg
+    --     ++ " " ++ solatBarCmd cfg ++ " -d"
 
     return [mainHandle]
   where
@@ -1356,6 +1409,7 @@ getMyShortCrossplatformHostname = do
 --
 -- By default, do nothing.
 -- myStartupHook = return ()
+myStartupHook :: X ()
 myStartupHook = do
 
     -- Reset custom maximize state
@@ -1375,9 +1429,19 @@ myStartupHook = do
     spawn "sh -c 'cat /dev/null > /tmp/${USER}-wsp.log'"
     spawn "sh -c 'cat /dev/null > /tmp/${USER}-prayer_reminder_log'"
 
+    -- (NOTE: penggunaan spawnOnce dalam contoh di atas ialah cadangan saya supaya proses tint2 tidak berganda setiap kali xmonad --restart / Mod+q dijalankan.)
 
     -- Dynamic Trayer Launch
     --io (init <$> readProcess "hostname" [] "") >>= startTrayer
+    --
+    --spawnOnce "tint2 -c ~/.config/tint2/waktusolat-top-left.tint2rc"
+    --spawnOnce "tint2 -c ~/.config/tint2/systray-top-right.tint2rc"
+    --
+    --spawnOnce "tint2 -c ~/.xmonad/tint2/waktusolat-top-left.tint2rc"
+    --spawnOnce "tint2 -c ~/.xmonad/tint2/systray-top-right.tint2rc"
+    --
+    --io getMyShortCrossplatformHostname >>= startTint2Bars
+    io getMyShortCrossplatformHostname >>= startTint2Panels
 
     -- Use nohup to ensure it survives xmonad restarts
     --spawn "nohup ~/.xmonad/bin/waktusolat-generator.sh > /dev/null 2>&1 &"
@@ -1413,8 +1477,8 @@ main = do
     spawn "pkill -f waktusolat-generator.sh"
     spawn "pkill -f waktusolat-display.sh"
     spawn "pkill -f waktusolat-display-raw.sh"
-    spawn "pkill -f trayer"
-    spawn "pkill -f xmobar"
+    --spawn "pkill -f trayer"
+    --spawn "pkill -f xmobar"
     spawn "pkill -f volumeicon"
     spawn "pkill -f nm-applet"
     spawn "pkill -f get-movie-mode-status.sh"
@@ -1429,7 +1493,8 @@ main = do
     -- Give processes time to terminate
     threadDelay 1000000  -- 1 second
 
-    spawn "~/.xmonad/bin/on-xmonad-start.sh" -- start trayer, setxkbmap dvorak, volumeicon, fbsetroot, nm-applet, run bin/waktusolat, set-display-screen-power-saver.sh
+    --spawn "~/.xmonad/bin/on-xmonad-start.sh" -- start trayer, setxkbmap dvorak, volumeicon, fbsetroot, nm-applet, run bin/waktusolat, set-display-screen-power-saver.sh
+    spawn "~/.xmonad/bin/on-xmonad-start.sh" -- setxkbmap dvorak, volumeicon, fbsetroot, nm-applet, run bin/waktusolat, set-display-screen-power-saver.sh
 
     --spawnOnce "~/.xmonad/bin/reset-movie-mode-state.sh"
     --spawn "~/.xmonad/bin/reset-movie-mode-state.sh"
@@ -1554,6 +1619,7 @@ main = do
         -- -- Multiple xmobar with xmprocs: working config
         -- -- logHook = updateBorderColors >> dynamicLog -- Update border colors after each layout change
         -- Auto: clickable only while exactly one screen is connected (see pure_isClickable)
+        --logHook = myLogHook <+> (io_screenCount >>= \n -> dynamicLogWithPP (myXmobarPP (pure_isClickable n) []))
         logHook = myLogHook <+> (io_screenCount >>= \n -> dynamicLogWithPP (myXmobarPP (pure_isClickable n) xmprocs))
         -- Override (comment the line above, uncomment ONE below): force on / off
         --logHook = myLogHook <+> dynamicLogWithPP (myXmobarPP True  xmprocs)

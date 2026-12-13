@@ -1,0 +1,52 @@
+# Backgrounds
+# Background 1: Panel (#000000 with top border #181715)
+rounded = 0
+border_width = 1
+border_sides = T
+background_color = #000000 100
+border_color = #181715 100
+
+# Background 2: Executor WaktuSolat (#000000 solid)
+rounded = 0
+border_width = 0
+border_sides = TBLR
+background_color = #000000 100
+border_color = #000000 100
+
+# Panel (E = Executor for WaktuSolat sahaja)
+panel_items = E
+panel_size = 1350 24
+panel_margin = 0 0
+panel_padding = 4 0 0
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = top left horizontal
+panel_layer = top
+panel_monitor = 1
+panel_shrink = 0
+autohide = 0
+strut_policy = none
+panel_window_name = tint2-waktusolat
+disable_transparency = 1
+
+# Executor: WaktuSolat
+execp = new
+execp_command = ~/.xmonad/bin/waktusolat-tint2.sh
+execp_interval = 1
+execp_has_icon = 0
+execp_cache_icon = 0
+execp_continuous = 1
+execp_markup = 1
+execp_tooltip = Waktu Solat
+execp_font = Monospace Bold 9
+execp_font_color = #f3f3f1 100
+execp_padding = 4 0
+execp_background_id = 2
+execp_centered = 0
+
+# Tooltip
+tooltip_show_timeout = 0.5
+tooltip_hide_timeout = 0.1
+tooltip_padding = 4 4
+tooltip_font_color = #f3f3f1 100

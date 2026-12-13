@@ -1,0 +1,39 @@
+# Backgrounds
+# Background 1: Panel (#000000 with top border #181715)
+rounded = 0
+border_width = 1
+border_sides = T
+background_color = #000000 100
+border_color = #181715 100
+
+# Panel (S = System tray sahaja)
+panel_items = S
+panel_size = 0 24
+panel_margin = 0 0
+panel_padding = 2 0 0
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = top right horizontal
+panel_layer = top
+panel_monitor = 1
+panel_shrink = 1
+autohide = 0
+strut_policy = follow_size
+panel_window_name = tint2-systray
+disable_transparency = 1
+
+# System tray
+systray_padding = 2 2 2
+systray_background_id = 0
+systray_sort = ascending
+systray_icon_size = 18
+systray_icon_asb = 100 0 0
+systray_monitor = primary
+systray_name_filter =
+
+# Tooltip
+tooltip_show_timeout = 0.5
+tooltip_hide_timeout = 0.1
+tooltip_padding = 4 4
+tooltip_font_color = #f3f3f1 100
