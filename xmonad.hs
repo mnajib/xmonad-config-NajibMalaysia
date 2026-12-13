@@ -1253,8 +1253,10 @@ startTint2Panels host = do
              ++ "sleep 0.2; "
              -- ++ "sleep 2; "
              ++ "sed \"s/^panel_monitor = .*/panel_monitor = 1/\" "
-             ++ "~/.xmonad/tint2/waktusolat-top-left.tint2rc > /tmp/waktusolat-top-left.tint2rc && "
-             ++ "exec tint2 -c /tmp/waktusolat-top-left.tint2rc'"
+             -- ++ "~/.xmonad/tint2/waktusolat-top-left.tint2rc > /tmp/waktusolat-top-left.tint2rc && "
+             -- ++ "exec tint2 -c /tmp/waktusolat-top-left.tint2rc'"
+             ++ "&& "
+             ++ "exec tint2 -c ~/.xmonad/tint2/waktusolat-top-left.tint2rc'"
     --spawnOnce $ "sh -c 'sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
     --spawn $ "sh -c 'sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
     spawn $ "sh -c '"
@@ -1262,8 +1264,10 @@ startTint2Panels host = do
              -- ++ "sleep 2; "
              ++ "sed -e \"s/^panel_monitor = .*/panel_monitor = " ++ show trayMon ++ "/\" "
              ++ "-e \"s/^systray_monitor = .*/systray_monitor = " ++ show trayMon ++ "/\" "
-             ++ "~/.xmonad/tint2/systray-top-right.tint2rc > /tmp/systray-top-right.tint2rc && "
-             ++ "exec tint2 -c /tmp/systray-top-right.tint2rc'"
+             -- ++ "~/.xmonad/tint2/systray-top-right.tint2rc > /tmp/systray-top-right.tint2rc && "
+             -- ++ "exec tint2 -c /tmp/systray-top-right.tint2rc'"
+             ++ "&& "
+             ++ "exec tint2 -c ~/.xmonad/tint2/systray-top-right.tint2rc'"
 
 
 

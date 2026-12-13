@@ -10,6 +10,8 @@ pkgs.mkShell {
     shellcheck
 
     lightdm # that also provide dm-tool
+
+    tint2
   ];
 
   #buildInputs = [
